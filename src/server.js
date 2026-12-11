@@ -2,8 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { decoys, line } from "nullask-decoys";
 import { report, verdict } from "nullask-leak";
 import { mask, unmask } from "nullask-mask";
-import { bySymbol, quote, readMirror, tokens } from "nullask-mirror";
-import { formatUnits, parseUnits } from "viem";
+import { bySymbol, fromUnits, quote, readMirror, tokens, toUnits } from "nullask-mirror";
 import { z } from "zod";
 
 const symbols = tokens.map((t) => t.symbol);
@@ -12,7 +11,7 @@ const text = z.string().min(1).max(20_000), size = z.string().describe("The size
 const local = { readOnlyHint: true, openWorldHint: false }, net = { readOnlyHint: true, openWorldHint: true };
 
 export function createServer(rpc = process.env.NULLASK_RPC || undefined) {
-  const server = new McpServer({ name: "nullask-mcp", version: "0.1.0" }, {
+  const server = new McpServer({ name: "nullask-mcp", version: "0.10.0" }, {
     instructions: "Nullask tools hide what an agent shows before a trade. Nothing here signs, sends a trade or holds a key. Use leak_test on a request before you send it to a provider. If the score is 50 or more, use mask_text for a prompt, make_decoys for a price request, or mirror_quote to get the price with no request to a router.",
   });
   const tool = (name, description, inputSchema, annotations, fn) =>
@@ -41,8 +40,8 @@ export function createServer(rpc = process.env.NULLASK_RPC || undefined) {
     const n = amount.replace(/,/g, "");
     if (!(Number(n) > 0)) throw new Error("Enter a size that is more than 0.");
     if (sell === buy) throw new Error("Select two different tokens.");
-    const mirror = await readMirror(rpc), q = quote(mirror, sell, buy, parseUnits(n, bySymbol(sell).decimals));
-    return { out: formatUnits(q.out, bySymbol(buy).decimals), token: buy, route: q.route, priceImpact: q.impact, block: mirror.block };
+    const mirror = await readMirror(rpc), q = quote(mirror, sell, buy, toUnits(n, bySymbol(sell).decimals));
+    return { out: fromUnits(q.out, bySymbol(buy).decimals), token: buy, route: q.route, priceImpact: q.impact, block: mirror.block };
   });
 
   return server;

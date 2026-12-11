@@ -32,11 +32,10 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "nullask-decoys": "github:nullask/nullask-decoys#v0.1.0",
-    "nullask-leak": "github:nullask/nullask-leak#v0.1.0",
-    "nullask-mask": "github:nullask/nullask-mask#v0.1.0",
-    "nullask-mirror": "github:nullask/nullask-mirror#v0.1.0",
-    "viem": "2.58.6",
+    "nullask-decoys": "github:nullask/nullask-decoys#v0.10.0",
+    "nullask-leak": "github:nullask/nullask-leak#v0.10.1",
+    "nullask-mask": "github:nullask/nullask-mask#v0.10.0",
+    "nullask-mirror": "github:nullask/nullask-mirror#v0.10.0",
     "zod": "4.6.7"
   },
   "packageManager": "pnpm@12.16.1"
