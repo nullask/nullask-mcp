@@ -1,7 +1,7 @@
 {
   "name": "nullask-mcp",
-  "version": "0.10.0",
-  "description": "MCP server with the Nullask tools: leak test, masking, decoys and local swap quotes. Read-only, no API keys.",
+  "version": "0.11.0",
+  "description": "MCP server and local RPC proxy with the Nullask tools: leak test, masking, decoys and local swap quotes. No API keys.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/nullask/nullask-mcp#readme",
   "repository": {
@@ -12,7 +12,8 @@
   "author": "Nullask",
   "type": "module",
   "bin": {
-    "nullask-mcp": "src/index.js"
+    "nullask-mcp": "src/index.js",
+    "nullask-proxy": "src/proxy-cli.js"
   },
   "files": [
     "src"
@@ -33,10 +34,13 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "nullask-decoys": "github:nullask/nullask-decoys#v0.10.0",
-    "nullask-leak": "github:nullask/nullask-leak#v0.10.1",
+    "nullask-leak": "github:nullask/nullask-leak#v0.11.0",
     "nullask-mask": "github:nullask/nullask-mask#v0.10.0",
     "nullask-mirror": "github:nullask/nullask-mirror#v0.10.0",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.16.1",
+  "exports": {
+    "./proxy": "./src/proxy.js"
+  }
 }

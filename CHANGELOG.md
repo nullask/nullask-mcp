@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.0
+
+- Add `nullask-proxy`: one URL between your agent and its providers.
+
 ## v0.10.0
 
 - Use the v0.10 tools.
