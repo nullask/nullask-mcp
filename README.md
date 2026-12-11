@@ -34,7 +34,7 @@ claude mcp add nullask -- npx -y github:nullask/nullask-mcp
 | `leak_test` | Finds what a request gives away, with a score from 0 to 100 | None |
 | `mask_text` | Replaces real values with code names | None |
 | `unmask_text` | Puts the real values back | None |
-| `make_decoys` | Hides one price request in a group of 2 to 64 | Reads the pools |
+| `make_decoys` | Hides one price request in a group of 2 to 64 | Reads the pools and the last swaps |
 | `mirror_quote` | Calculates a swap price on your device | Reads the pools |
 
 The two tools with network read the same nine Uniswap V2 pools on Ethereum each time. Set `NULLASK_RPC` to use your own RPC.

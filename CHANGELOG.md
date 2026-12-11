@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.4
+
+- Use nullask-decoys v0.13.0. The decoys of `make_decoys` and `nullask-proxy` copy the pairs that people trade now, so the real request is harder to guess.
+
 ## v0.11.3
 
 - Use nullask-decoys v0.12.0. The real request is harder to guess.

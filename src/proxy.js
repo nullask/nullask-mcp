@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { decoys } from "nullask-decoys";
+import { decoys, readRecent } from "nullask-decoys";
 import { report } from "nullask-leak";
 import { mask, unmask } from "nullask-mask";
 import { bySymbol, fromUnits, quote, readMirror, tokens, toUnits } from "nullask-mirror";
@@ -69,7 +69,7 @@ export function maskChat(body) {
 export async function startProxy({ rpc, hidden, ai, port = 8599, every = 12, group = 8, firewall = true, log, say = () => {} }) {
   const stats = { public: 0, private: 0, local: 0, grouped: 0, blocked: 0, masked: 0, alarms: [] };
   const name = (url) => new URL(url).host; // a URL can have an API key in it
-  let mirror = null, read = 0, last = { sell: "USDC", buy: "ETH", amount: "10000" }, queue = [];
+  let mirror = null, recent = [], read = 0, last = { sell: "USDC", buy: "ETH", amount: "10000" }, queue = [];
 
   const post = async (url, { method, params = [] }) => {
     const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(8_000) });
@@ -89,16 +89,16 @@ export async function startProxy({ rpc, hidden, ai, port = 8599, every = 12, gro
 
   // The same pattern in each period, with or without a real request.
   const tick = async () => {
-    const real = queue.splice(0, group), read1 = readMirror(rpc).then((m) => { mirror = m; read = Date.now(); }, () => {});
+    const real = queue.splice(0, group), reads = [readMirror(rpc).then((m) => { mirror = m; read = Date.now(); }, () => {}), readRecent(rpc).then((r) => { recent = r; }, () => {})];
     if (real.length) last = { sell: real[0].q.sell, buy: real[0].q.buy, amount: real[0].q.amount };
-    stats.public++;
+    stats.public += 3; // the pools, and the block and the swaps of readRecent
     let fakes = [];
-    try { const g = decoys(last, group - real.length, mirror); fakes = g.list.filter((_, i) => i !== g.at); }
+    try { const g = decoys(last, group - real.length, mirror, recent); fakes = g.list.filter((_, i) => i !== g.at); }
     catch (e) { for (const { done } of real) done({ error: { code: -32000, message: `Nullask cannot hide this price request. ${e.message}` } }); throw e; }
     const jobs = [...real.map(({ q, done }) => [quoteCall(q, q.fee), done]), ...fakes.map((r) => [quoteCall(r, pick(fees)), () => {}])];
     for (let i = jobs.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [jobs[i], jobs[j]] = [jobs[j], jobs[i]]; }
     stats.grouped += real.length;
-    await Promise.all([read1, ...jobs.map(([call, done]) => send("public", call).then(done, (e) => done({ error: { code: -32000, message: e.message } })))]);
+    await Promise.all([...reads, ...jobs.map(([call, done]) => send("public", call).then(done, (e) => done({ error: { code: -32000, message: e.message } })))]);
   };
 
   const answer = async (call) => {

@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { decoys, line } from "nullask-decoys";
+import { decoys, line, readRecent } from "nullask-decoys";
 import { report, verdict } from "nullask-leak";
 import { mask, unmask } from "nullask-mask";
 import { bySymbol, fromUnits, quote, readMirror, tokens, toUnits } from "nullask-mirror";
@@ -11,7 +11,7 @@ const text = z.string().min(1).max(20_000), size = z.string().describe("The size
 const local = { readOnlyHint: true, openWorldHint: false }, net = { readOnlyHint: true, openWorldHint: true };
 
 export function createServer(rpc = process.env.NULLASK_RPC || undefined) {
-  const server = new McpServer({ name: "nullask-mcp", version: "0.11.3" }, {
+  const server = new McpServer({ name: "nullask-mcp", version: "0.11.4" }, {
     instructions: "Nullask tools hide what an agent shows before a trade. Nothing here signs, sends a trade or holds a key. Use leak_test on a request before you send it to a provider. If the score is 50 or more, use mask_text for a prompt, make_decoys for a price request, or mirror_quote to get the price with no request to a router.",
   });
   const tool = (name, description, inputSchema, annotations, fn) =>
@@ -32,7 +32,8 @@ export function createServer(rpc = process.env.NULLASK_RPC || undefined) {
   tool("unmask_text", "Put the real values back into a reply. Use the key from mask_text.", { text, key: z.array(z.object({ code: z.string(), value: z.string() })) }, local, ({ text, key }) => ({ text: unmask(text, key) }));
 
   tool("make_decoys", "Hide one price request in a group of fake requests with a similar value. Send the whole list in that order.", { amount: size, sell: token, buy: token, count: z.number().int().min(1).max(63).default(31) }, net, async ({ count, ...real }) => {
-    const { list, at } = decoys(real, count, await readMirror(rpc));
+    const [mirror, recent] = await Promise.all([readMirror(rpc), readRecent(rpc).catch(() => [])]);
+    const { list, at } = decoys(real, count, mirror, recent);
     return { requests: list.map(line), real: at + 1 };
   });
 
