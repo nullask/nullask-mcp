@@ -1,0 +1,43 @@
+{
+  "name": "nullask-mcp",
+  "version": "0.1.0",
+  "description": "MCP server with the Nullask tools: leak test, masking, decoys and local swap quotes. Read-only, no API keys.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nullask/nullask-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nullask/nullask-mcp.git"
+  },
+  "bugs": "https://github.com/nullask/nullask-mcp/issues",
+  "author": "Nullask",
+  "type": "module",
+  "bin": {
+    "nullask-mcp": "src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "nullask",
+    "ai-agents",
+    "mcp",
+    "model-context-protocol",
+    "privacy"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "nullask-decoys": "github:nullask/nullask-decoys#v0.1.0",
+    "nullask-leak": "github:nullask/nullask-leak#v0.1.0",
+    "nullask-mask": "github:nullask/nullask-mask#v0.1.0",
+    "nullask-mirror": "github:nullask/nullask-mirror#v0.1.0",
+    "viem": "2.58.6",
+    "zod": "4.6.7"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

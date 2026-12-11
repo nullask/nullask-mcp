@@ -1,0 +1,4 @@
+packages: []
+
+# mask and decoys get leak and mirror from GitHub tags
+blockExoticSubdeps: false
