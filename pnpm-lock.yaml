@@ -173,8 +173,8 @@ importers:
         specifier: github:nullask/nullask-decoys#v0.10.0
         version: https://codeload.github.com/nullask/nullask-decoys/tar.gz/5aea71d2e909e89a4fb39856647493d0737786d1
       nullask-leak:
-        specifier: github:nullask/nullask-leak#v0.11.0
-        version: https://codeload.github.com/nullask/nullask-leak/tar.gz/436281dd5f21c858722e6c96b548b5e22a651d73
+        specifier: github:nullask/nullask-leak#v0.10.1
+        version: https://codeload.github.com/nullask/nullask-leak/tar.gz/db2cdaea03695bd7c2c4da85b89938206b638561
       nullask-mask:
         specifier: github:nullask/nullask-mask#v0.10.0
         version: https://codeload.github.com/nullask/nullask-mask/tar.gz/43f0fed70d2016f6f42eac38742ee432ad978b67
@@ -432,12 +432,6 @@ packages:
   nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/5aea71d2e909e89a4fb39856647493d0737786d1:
     resolution: {gitHosted: true, integrity: sha512-le+SmPsslPZA46MRcpKxeLIFIFqz2SBmpOg2CMJAszvREw5KYN7ueKUe14xtSQgZkn2sSSebiYkd7bgNg78IhA==, tarball: https://codeload.github.com/nullask/nullask-decoys/tar.gz/5aea71d2e909e89a4fb39856647493d0737786d1}
     version: 0.10.0
-    engines: {node: '>=20'}
-    hasBin: true
-
-  nullask-leak@https://codeload.github.com/nullask/nullask-leak/tar.gz/436281dd5f21c858722e6c96b548b5e22a651d73:
-    resolution: {gitHosted: true, integrity: sha512-iIzoAihMk90ZFESvmzDZD36YTDByVvI9mtdMJVTdaSS1NbpmWguo+drexRvZti4Ci2GGk/MEI2d0rJWZQUTD0A==, tarball: https://codeload.github.com/nullask/nullask-leak/tar.gz/436281dd5f21c858722e6c96b548b5e22a651d73}
-    version: 0.11.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -851,8 +845,6 @@ snapshots:
   nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/5aea71d2e909e89a4fb39856647493d0737786d1:
     dependencies:
       nullask-mirror: https://codeload.github.com/nullask/nullask-mirror/tar.gz/111bfa93afd870044d8818f92b1570ffefc13fce
-
-  nullask-leak@https://codeload.github.com/nullask/nullask-leak/tar.gz/436281dd5f21c858722e6c96b548b5e22a651d73: {}
 
   nullask-leak@https://codeload.github.com/nullask/nullask-leak/tar.gz/db2cdaea03695bd7c2c4da85b89938206b638561: {}
 

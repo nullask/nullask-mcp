@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.1
+
+- Fix: `npx` used two versions of one package, so nullask-proxy did not start.
+
 ## v0.11.0
 
 - Add `nullask-proxy`: one URL between your agent and its providers.

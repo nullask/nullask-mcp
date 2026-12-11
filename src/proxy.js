@@ -1,14 +1,18 @@
 import { appendFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { decoys } from "nullask-decoys";
-import { calls, report } from "nullask-leak";
+import { report } from "nullask-leak";
 import { mask, unmask } from "nullask-mask";
 import { bySymbol, fromUnits, quote, readMirror, tokens, toUnits } from "nullask-mirror";
 
 // What the public RPC can see: these methods, the mirror and the group. Each other request goes on the private route.
 const open = new Set(["eth_blockNumber", "eth_chainId", "eth_gasPrice", "eth_maxPriorityFeePerGas", "eth_feeHistory", "eth_getBlockByNumber", "eth_getBlockByHash", "eth_blobBaseFee", "eth_syncing", "net_version", "web3_clientVersion"]);
 const quoter = "0x61fFE014bA17989E743c5F6cB21bF9697530B21e", router = "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"; // Uniswap V3 QuoterV2 and V2 Router on Ethereum
-const home = { quoteExactInputSingle: quoter, getAmountsOut: router };
+// The numbers are the places of the values in the data, in words of 32 bytes.
+const calls = [
+  { name: "quoteExactInputSingle", to: quoter, selector: "c6a5026a", words: 5, amount: 2 },
+  { name: "getAmountsOut", to: router, selector: "d06ca61f", words: 5, amount: 0, path: 1 },
+];
 const fees = [500n, 3000n, 10000n];
 const pick = (a) => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
 const word = (n) => BigInt(n).toString(16).padStart(64, "0");
@@ -18,9 +22,9 @@ const symbolAt = (w) => tokens.find((t) => word(t.address) === w)?.symbol;
 export function readQuote({ method, params }) {
   const tx = params?.[0], data = tx?.data ?? tx?.input;
   if (method !== "eth_call" || typeof data !== "string") return null;
-  const call = calls.find((c) => c.side === "quote" && c.selector === data.slice(2, 10).toLowerCase());
+  const call = calls.find((c) => c.selector === data.slice(2, 10).toLowerCase());
   const w = data.slice(10).toLowerCase().match(/[0-9a-f]{64}/g) ?? [];
-  if (!call || w.length < call.words || tx.to?.toLowerCase() !== home[call.name]?.toLowerCase()) return null; // a different exchange has the same selector
+  if (!call || w.length < call.words || tx.to?.toLowerCase() !== call.to.toLowerCase()) return null; // a different exchange has the same selector
   const at = call.path === undefined ? 0 : Number(BigInt("0x" + w[call.path])) / 32 + 1;
   const length = call.path === undefined ? 2 : Number(BigInt("0x" + (w[at - 1] ?? "0")));
   const path = w.slice(at, at + length).map(symbolAt);
