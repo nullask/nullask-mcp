@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.2
+
+- Use nullask-decoys v0.11.0. A decoy now looks the same as the real request.
+
 ## v0.11.1
 
 - Fix: `npx` used two versions of one package, so nullask-proxy did not start.
