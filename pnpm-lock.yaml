@@ -170,8 +170,8 @@ importers:
         specifier: 1.32.2
         version: 1.32.2(zod@4.6.7)
       nullask-decoys:
-        specifier: github:nullask/nullask-decoys#v0.11.0
-        version: https://codeload.github.com/nullask/nullask-decoys/tar.gz/0aa4fb854a6ab2d8749a4429bcd06783dae5123a
+        specifier: github:nullask/nullask-decoys#v0.12.0
+        version: https://codeload.github.com/nullask/nullask-decoys/tar.gz/7418592e5e34a03e2f6091250ccd391ec783cd20
       nullask-leak:
         specifier: github:nullask/nullask-leak#v0.10.1
         version: https://codeload.github.com/nullask/nullask-leak/tar.gz/db2cdaea03695bd7c2c4da85b89938206b638561
@@ -429,9 +429,9 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/0aa4fb854a6ab2d8749a4429bcd06783dae5123a:
-    resolution: {gitHosted: true, integrity: sha512-1dUMKPJNflSB30ZR2DtyuG0ZKvw8mkuO+2NGCH5xqxEQ2fQZsIO6FMaJcJuWfuQWlf/iUfXmHAQmK63qqnILeA==, tarball: https://codeload.github.com/nullask/nullask-decoys/tar.gz/0aa4fb854a6ab2d8749a4429bcd06783dae5123a}
-    version: 0.11.0
+  nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/7418592e5e34a03e2f6091250ccd391ec783cd20:
+    resolution: {gitHosted: true, integrity: sha512-nF7paOZ31H0lvUndWl6gNCWkK+csUI4VP/OV/ZXHIhitTLEuFe20xVGZGS6qH2v9dsli6qinr79l0fc9YkbIlA==, tarball: https://codeload.github.com/nullask/nullask-decoys/tar.gz/7418592e5e34a03e2f6091250ccd391ec783cd20}
+    version: 0.12.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -842,7 +842,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/0aa4fb854a6ab2d8749a4429bcd06783dae5123a:
+  nullask-decoys@https://codeload.github.com/nullask/nullask-decoys/tar.gz/7418592e5e34a03e2f6091250ccd391ec783cd20:
     dependencies:
       nullask-mirror: https://codeload.github.com/nullask/nullask-mirror/tar.gz/111bfa93afd870044d8818f92b1570ffefc13fce
 

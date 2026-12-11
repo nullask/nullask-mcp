@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.3
+
+- Use nullask-decoys v0.12.0. The real request is harder to guess.
+
 ## v0.11.2
 
 - Use nullask-decoys v0.11.0. A decoy now looks the same as the real request.
